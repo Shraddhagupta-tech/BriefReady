@@ -11,18 +11,7 @@ from schemas import (
 from ai_services import analyse_project
 from validators import validate_evidence
 
-
 load_dotenv()
-
-app = FastAPI(
-    title="BriefReady API",
-    description=(
-        "AI-powered project requirement "
-        "analysis and brief generation."
-    ),
-    version="1.0.0"
-)
-from fastapi.middleware.cors import CORSMiddleware
 
 app.add_middleware(
     CORSMiddleware,
@@ -34,6 +23,15 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+)
+
+app = FastAPI(
+    title="BriefReady API",
+    description=(
+        "AI-powered project requirement "
+        "analysis and brief generation."
+    ),
+    version="1.0.0"
 )
 
 
