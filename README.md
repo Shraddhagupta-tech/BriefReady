@@ -4,7 +4,8 @@
 
 🌐 **Live Demo:** [Visit BriefReady](https://brief-ready-eta-three.vercel.app/)
 
-BriefReady is an AI-assisted platform that transforms unstructured client requests into clear, structured and editable project briefs.
+BriefReady is an AI-assisted platform foridentifying incomplete requirements, clarifying project
+expectations and generating structured project briefs.
 
 It helps freelancers, small development teams, consultants and student project teams identify incomplete requirements, clarify project expectations and establish a better understanding of what needs to be built before development begins.
 
