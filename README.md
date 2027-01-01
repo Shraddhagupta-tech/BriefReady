@@ -48,7 +48,6 @@ An important design principle is evidence traceability: extracted requirements s
 - **Structured Project Brief:** Generates an organized project summary and deliverables.
 - **Responsibilities:** Helps document client and development team responsibilities.
 - **Definition of Done:** Establishes criteria for evaluating project completion.
-- **Editable Results:** Allows users to modify generated content.
 - **Copy Functionality:** Makes it easy to copy the final project brief.
 - **Reset Functionality:** Allows users to start a new analysis.
 
@@ -60,7 +59,7 @@ BriefReady follows a five-step workflow:
 2. **Analyze Requirements:** Identify confirmed, unclear and missing information.
 3. **Generate Clarification Questions:** Create questions to resolve ambiguous and missing details.
 4. **Generate Project Brief:** Produce a structured summary, deliverables, responsibilities and definition of done.
-5. **Edit and Copy:** Review, modify and copy the final project brief.
+5. **Copy:** Review and copy the final project brief.
 
 ## Technology Stack
 
@@ -118,6 +117,7 @@ BriefReady/
 │   └── settings.json
 │
 ├── backend/
+│   ├── .env
 │   ├── .gitignore
 │   ├── ai_services.py
 │   ├── main.py
@@ -152,6 +152,7 @@ BriefReady/
 │   │   ├── index.css
 │   │   └── main.jsx
 │   │
+│   ├── .env
 │   ├── .gitignore
 │   ├── README.md
 │   ├── eslint.config.js
@@ -216,17 +217,7 @@ Install the required dependencies:
 ```bash
 pip install -r requirements.txt
 ```
-
-Create a `.env` file in the backend directory and configure the environment variables required by your application.
-
-Example:
-
-```env
-LLM_API_KEY=your_api_key_here
-```
-
-Use the actual variable names expected by your backend configuration. Never commit your API key to GitHub.
-
+Set up the environment variable.
 Start the FastAPI server:
 
 ```bash
@@ -237,12 +228,6 @@ The backend should be available at:
 
 ```text
 http://127.0.0.1:8000
-```
-
-FastAPI documentation:
-
-```text
-http://127.0.0.1:8000/docs
 ```
 
 ### 3. Set Up the Frontend
@@ -259,15 +244,7 @@ Install the dependencies:
 npm install
 ```
 
-Create a `.env` file in the frontend directory if your application uses an environment variable for the backend URL.
-
-Example:
-
-```env
-VITE_API_BASE_URL=http://127.0.0.1:8000
-```
-
-Make sure the variable name matches your frontend API configuration.
+Set up the environment variable.
 
 Start the React development server:
 
@@ -276,8 +253,35 @@ npm run dev
 ```
 
 Open the local URL displayed in your terminal (commonly `http://localhost:5173`).
+### 4. Set up the Environment Variables
 
-### 4. Run the Application
+BriefReady uses separate environment configuration files for the frontend and backend.
+
+#### 1. Backend Environment Variables
+
+Create a `.env` file inside the `backend/` directory and configure the following variables:
+
+```env
+LLM_MODEL=your_llm_model
+LLM_URL=your_llm_api_url
+LLM_KEY=your_llm_api_key
+```
+#### Environment Variable Descriptions
+
+| Variable | Description |
+|----------|-------------|
+| `LLM_MODEL` | Specifies the LLM model used for AI-powered requirement analysis and project brief generation. |
+| `LLM_API_URL` | API endpoint URL used to communicate with the LLM provider. |
+| `LLM_API_KEY` | Authentication key used to access the LLM API. |
+
+#### 2. Frontend Environment Variables
+
+Create a `.env` file inside the `frontend/` directory and configure the following variable:
+
+```env
+VITE_API_BASE_URL=your_backend_api
+```
+### 5. Run the Application
 
 Keep both backend and frontend servers running.
 
@@ -303,7 +307,7 @@ BriefReady is designed around responsible AI practices.
 
 AI assists with requirement clarification, while humans retain control over project decisions.
 
-## Expected Impact
+## Impact
 
 BriefReady aims to:
 
@@ -323,11 +327,9 @@ Potential areas for further development include:
 - Improving requirement classification and evidence verification.
 - Adding collaboration features for clients and development teams.
 
-## Team
+## Author
 
-**InfinityLabs**
-
-Team Member: Shraddha Gupta
+ Shraddha Gupta
 
 ## Conclusion
 
